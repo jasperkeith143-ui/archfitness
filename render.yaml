@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: archfitness-website
+    runtime: static
+    buildCommand: ""
+    staticPublishPath: .
+    autoDeployTrigger: commit
