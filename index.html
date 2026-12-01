@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090d09">
+<meta name="description" content="Arch Fitness — AI-powered gym training and exercise form analysis.">
+<title>Arch Fitness | Train smarter. Move better.</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{--bg:#080c09;--surface:#101812;--surface-raised:#152019;--surface-soft:#1a271d;--lime:#b8ff3d;--lime-soft:#d2ff87;--text:#f3f6ef;--muted:#a7b2a3;--muted-2:#7e8b7b;--line:rgba(184,255,61,.16);--white-line:rgba(255,255,255,.09);--max:1080px;--ease:cubic-bezier(.2,.75,.25,1)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:92px}body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans',Arial,sans-serif;font-size:15px;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}button{font:inherit}.container{width:min(var(--max),calc(100% - 48px));margin-inline:auto}
+body:before{content:"";position:fixed;inset:0;z-index:-3;background:radial-gradient(ellipse at 15% 12%,rgba(108,161,51,.14),transparent 34%),radial-gradient(ellipse at 86% 65%,rgba(72,124,43,.12),transparent 34%),#080c09}
+.animated-bg{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none;background-image:linear-gradient(rgba(184,255,61,.022) 1px,transparent 1px),linear-gradient(90deg,rgba(184,255,61,.022) 1px,transparent 1px);background-size:58px 58px;mask-image:linear-gradient(to bottom,black,transparent 96%)}
+.glow{position:absolute;width:390px;height:390px;border-radius:50%;filter:blur(95px);opacity:.17;background:#8fce35;animation:drift 19s var(--ease) infinite alternate}.glow.one{top:8%;left:-190px}.glow.two{right:-210px;top:42%;width:470px;height:470px;animation-delay:-9s}
+@keyframes drift{from{transform:translate3d(0,0,0) scale(.92)}to{transform:translate3d(105px,75px,0) scale(1.16)}}
+.particle{position:absolute;width:3px;height:3px;border-radius:50%;background:var(--lime);opacity:.34;box-shadow:0 0 13px var(--lime);animation:float 15s linear infinite}.particle:nth-child(1){left:12%;top:82%;animation-duration:17s}.particle:nth-child(2){left:29%;top:95%;animation-duration:20s;animation-delay:-7s}.particle:nth-child(3){left:67%;top:90%;animation-duration:16s;animation-delay:-4s}.particle:nth-child(4){left:88%;top:75%;animation-duration:19s;animation-delay:-10s}.particle:nth-child(5){left:52%;top:98%;animation-duration:22s;animation-delay:-12s}
+@keyframes float{0%{transform:translateY(0);opacity:0}15%{opacity:.4}85%{opacity:.3}100%{transform:translateY(-110vh) translateX(35px);opacity:0}}
+.header{height:78px;position:sticky;top:0;z-index:20;background:rgba(8,12,9,.82);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,.065);transition:background .3s ease,border-color .3s ease}
+.nav{height:100%;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:11px;font-family:'Manrope',sans-serif;font-weight:800;letter-spacing:1.7px;font-size:14px;transition:opacity .25s ease}.brand:hover{opacity:.82}
+.brand-emblem{display:block;width:42px;height:42px;flex:none;filter:drop-shadow(0 0 7px rgba(184,255,61,.2));transition:transform .25s ease,filter .25s ease}.brand:hover .brand-emblem{transform:scale(1.07);filter:drop-shadow(0 0 11px rgba(184,255,61,.42))}.brand-sub{font-weight:500;color:#aab6a4;letter-spacing:1.2px}
+.nav-links{display:flex;align-items:center;gap:31px}.nav-links a{font-size:12px;font-weight:600;letter-spacing:.15px;color:#c2ccbd;transition:color .22s ease,opacity .22s ease}.nav-links a:not(.nav-download):hover{color:var(--lime)}
+.menu-btn{display:none;background:none;border:0;color:var(--text);font-size:24px;cursor:pointer}
+.hero{min-height:510px;display:flex;align-items:center;position:relative}.hero-grid{display:grid;grid-template-columns:1fr .95fr;align-items:center;gap:58px;padding:76px 0 82px}
+.eyebrow{font-family:'Manrope',sans-serif;font-size:10px;letter-spacing:2.1px;color:var(--lime);font-weight:800;margin-bottom:19px}h1,h2,h3,p{margin-top:0}
+h1{font-family:'Manrope',sans-serif;font-size:clamp(48px,6vw,72px);font-weight:800;line-height:1.04;letter-spacing:-3.4px;margin-bottom:20px}h1 span{color:var(--lime)}
+.hero-copy p{font-size:14px;line-height:1.9;color:var(--muted);max-width:480px;margin-bottom:28px}.actions{display:flex;gap:12px;flex-wrap:wrap}
+.button{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 18px;border-radius:5px;font-size:12px;font-weight:700;letter-spacing:.1px;transition:transform .25s var(--ease),box-shadow .25s var(--ease),background .25s ease,border-color .25s ease,color .25s ease}.button:active{transform:translateY(0) scale(.98)}
+.button-primary{background:var(--lime);color:#11170b;box-shadow:0 5px 18px rgba(184,255,61,.12)}.button-primary:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(184,255,61,.24);background:#c8ff68}
+.hero-art{height:365px;position:relative;display:grid;place-items:center}.art-main{position:absolute;right:2%;top:4%;width:62%;height:91%;border-radius:18px;border:1px solid rgba(184,255,61,.35);background:linear-gradient(145deg,#263626,#101810 62%,#192719);overflow:hidden;box-shadow:0 25px 65px #0009;transition:transform .5s var(--ease),border-color .35s ease}
+.hero-art:hover .art-main{transform:translateY(-5px) rotate(.4deg);border-color:rgba(184,255,61,.58)}.art-main:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,#b8ff3d22,transparent 60%),linear-gradient(130deg,transparent 40%,#b8ff3d0b)}
+.art-main-label{position:absolute;top:17px;left:17px;font-family:'Manrope',sans-serif;font-size:8px;letter-spacing:1.5px;color:#c9d8c0}.pose{position:absolute;inset:45px 0 15px;display:grid;place-items:center}.pose svg{height:100%;max-width:100%;filter:drop-shadow(0 0 12px #b8ff3d66)}
+.human-pose{width:100%;height:100%;overflow:visible}.human-pose text{paint-order:stroke;stroke:#101810;stroke-width:2px;stroke-linejoin:round}
+.art-small{position:absolute;width:54%;height:48%;left:1%;border:1px solid rgba(184,255,61,.55);border-radius:15px;background:linear-gradient(145deg,#1d2c1b,#0d130d);box-shadow:0 20px 45px #0009;overflow:hidden;transition:transform .45s var(--ease),box-shadow .35s ease}.hero-art:hover .art-small.top{transform:translate(-4px,-5px)}.hero-art:hover .art-small.bottom{transform:translate(4px,5px)}
+.art-small.top{top:11%}.art-small.bottom{bottom:7%;left:8%;background:linear-gradient(145deg,#202d20,#111811)}.mini-content{padding:15px}.mini-title{font-family:'Manrope',sans-serif;font-size:8px;letter-spacing:1.4px;color:#9ead94}.mini-big{font-family:'Manrope',sans-serif;font-weight:800;font-size:24px;margin-top:15px;color:var(--lime)}
+.mini-bars{display:flex;align-items:end;gap:7px;height:55px;margin-top:14px}.mini-bars i{display:block;flex:1;background:linear-gradient(var(--lime),#587e25);border-radius:3px 3px 0 0}.mini-line{height:5px;background:#344332;border-radius:4px;margin-top:12px;width:80%}.mini-line.short{width:54%}
+.art-caption{position:absolute;right:0;bottom:-15px;font-family:'Manrope',sans-serif;font-size:8px;letter-spacing:1.1px;color:#879482}
+.wave{display:block;width:100%;height:65px;margin-bottom:-1px}.download-band{display:none}
+.section{padding:78px 0}.section-title{font-family:'Manrope',sans-serif;font-weight:800;font-size:32px;letter-spacing:-1.1px;margin-bottom:12px}.section-lead{font-size:13px;line-height:1.9;color:var(--muted);max-width:710px;margin-bottom:34px}
+.install-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.install-step{position:relative;padding:18px 16px 17px;border:1px solid var(--white-line);border-radius:9px;background:linear-gradient(145deg,rgba(255,255,255,.035),rgba(255,255,255,.012));transition:transform .3s var(--ease),border-color .3s ease,background .3s ease,box-shadow .3s ease}
+.install-step:hover{transform:translateY(-5px);border-color:rgba(184,255,61,.4);background:rgba(184,255,61,.045);box-shadow:0 12px 28px rgba(0,0,0,.18)}.install-step .number{font-family:'Manrope',sans-serif;font-weight:800;font-size:25px;color:var(--lime);margin-bottom:12px}
+.install-step h3{font-family:'Manrope',sans-serif;font-size:12px;font-weight:800;margin-bottom:7px}.install-step p{font-size:11px;line-height:1.75;color:var(--muted);margin:0}
+.questions{padding-top:10px;padding-bottom:76px}.faq{border-top:1px solid var(--line)}details{border-bottom:1px solid var(--line);padding:17px 0}
+summary{cursor:pointer;font-family:'Manrope',sans-serif;font-size:12px;font-weight:700;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:15px;transition:color .2s ease}summary:hover{color:var(--lime)}summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font-family:'DM Sans',sans-serif;font-size:19px;color:var(--lime);font-weight:400;transition:transform .25s ease}details[open] summary:after{content:"−";transform:rotate(180deg)}
+details p{font-size:12px;line-height:1.85;color:var(--muted);max-width:780px;margin:13px 0 0;animation:answerIn .25s ease}@keyframes answerIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+.footer{border-top:1px solid rgba(255,255,255,.07);padding:24px 0;color:#879381;font-size:10px}.footer-inner{display:flex;justify-content:space-between;gap:15px}.footer a{color:#b8c3b0;text-decoration:underline;text-underline-offset:3px;transition:color .2s ease}.footer a:hover{color:var(--lime)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--lime);outline-offset:4px;border-radius:4px}
+@media(max-width:800px){.hero-grid{grid-template-columns:1fr .9fr;gap:28px}.hero-art{height:330px}.install-grid{grid-template-columns:repeat(2,1fr)}.nav-links{gap:19px}}
+@media(max-width:650px){.container{width:calc(100% - 36px)}.header{height:68px}.menu-btn{display:block;cursor:pointer}.nav-links{display:none;position:absolute;top:68px;left:0;right:0;padding:15px 22px 20px;background:rgba(8,12,9,.97);border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:0}.nav-links.open{display:flex;animation:menuIn .2s ease}@keyframes menuIn{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}.nav-links a{padding:12px 0;border-bottom:1px solid #ffffff0d;font-size:12px}.hero{min-height:unset}.hero-grid{grid-template-columns:1fr;gap:30px;padding:54px 0 58px}h1{font-size:clamp(46px,12vw,62px);letter-spacing:-2.5px}.hero-copy p{font-size:13px;line-height:1.85}.hero-art{height:295px;max-width:470px;width:100%;margin:auto}.art-caption{bottom:-12px;font-size:7px}.section{padding:60px 0}.section-title{font-size:29px}.install-grid{gap:12px}.install-step{padding:15px 13px}.footer-inner{flex-direction:column}}
+@media(max-width:380px){.actions{flex-direction:column;align-items:stretch}.button{width:100%}.install-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="animated-bg" aria-hidden="true"><div class="glow one"></div><div class="glow two"></div><i class="particle"></i><i class="particle"></i><i class="particle"></i><i class="particle"></i><i class="particle"></i></div>
+<header class="header"><nav class="nav container">
+<a class="brand" href="#home" aria-label="Arch Fitness home">
+<svg class="brand-emblem" viewBox="0 0 48 48" role="img" aria-label="Arch Fitness emblem">
+<defs><linearGradient id="archLime" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e0ff9a"/><stop offset="1" stop-color="#9be51d"/></linearGradient></defs>
+<rect x="1" y="1" width="46" height="46" rx="11" fill="#0c140d" stroke="#b8ff3d" stroke-opacity=".48"/>
+<path d="M8 35.5 21.5 10.5h5L40 35.5h-7.2L24 20.1l-8.8 15.4Z" fill="none" stroke="url(#archLime)" stroke-width="3.2" stroke-linejoin="round"/>
+<circle cx="24" cy="13.2" r="3.1" fill="#f4f8ed"/>
+<path d="M24 17.4v8.1m0-5.4-6 5.2m6-5.2 6 5.2m-6 .2-5.2 8.4m5.2-8.4 5.2 8.4" fill="none" stroke="#f4f8ed" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M6.5 39.5h35" stroke="#b8ff3d" stroke-width="1.5" stroke-linecap="round" opacity=".8"/>
+</svg><span>ARCH <span class="brand-sub">FITNESS</span></span></a>
+<button class="menu-btn" id="menuBtn" aria-label="Toggle navigation" aria-controls="navLinks" aria-expanded="false">☰</button>
+<div class="nav-links" id="navLinks"><a href="#download">Download</a><a href="#install">How to install</a><a href="#questions">Questions</a></div>
+</nav></header>
+<main id="home">
+<section class="hero"><div class="container hero-grid"><div class="hero-copy">
+<div class="eyebrow">AI-POWERED GYM TRAINING</div><h1>Train smarter.<br><span>Move better.</span></h1>
+<p>Arch Fitness helps you understand your movement while training. Explore AI-assisted exercise form analysis, real-time pose tracking, repetition counting, and workout progress in one fitness application.</p>
+<div class="actions"><a class="button button-primary" href="#download">Download Arch Fitness ↓</a></div>
+</div>
+<div class="hero-art" aria-label="Illustrative Arch Fitness application preview"><div class="art-main"><div class="art-main-label"><i class="dot"></i> LIVE POSE ANALYSIS</div><div class="pose">
+<svg class="human-pose" viewBox="0 0 300 320" role="img" aria-label="Front-facing human body diagram with joint markers positioned directly on the shoulders, elbows, wrists, hips, knees and ankles">
+<defs><filter id="jointGlow" x="-150%" y="-150%" width="400%" height="400%"><feGaussianBlur stdDeviation="2.5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<g fill="#080d09" stroke="#b8ff3d" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><circle cx="150" cy="34" r="18"/><path d="M125 65 Q150 57 175 65 Q184 69 187 86 L194 164 Q195 173 187 174 Q180 175 178 166 L169 111 L170 166 Q170 177 163 181 L160 282 Q160 291 153 291 Q146 291 146 282 L143 190 L140 282 Q140 291 133 291 Q126 291 126 282 L130 181 Q123 177 123 166 L122 111 L114 166 Q112 175 105 174 Q97 173 98 164 L113 86 Q116 69 125 65Z"/></g>
+<g fill="none" stroke="#b8ff3d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M124 82 L105 128 L101 169"/><path d="M176 82 L195 128 L199 169"/><path d="M136 174 L132 229 L130 283"/><path d="M164 174 L168 229 L170 283"/><path d="M124 82 L176 82 M136 174 L164 174"/></g>
+<g fill="#b8ff3d" stroke="#0b120b" stroke-width="2.2" filter="url(#jointGlow)"><circle cx="124" cy="82" r="5.5"/><circle cx="176" cy="82" r="5.5"/><circle cx="105" cy="128" r="5.5"/><circle cx="195" cy="128" r="5.5"/><circle cx="101" cy="169" r="5.5"/><circle cx="199" cy="169" r="5.5"/><circle cx="136" cy="174" r="5.5"/><circle cx="164" cy="174" r="5.5"/><circle cx="132" cy="229" r="5.5"/><circle cx="168" cy="229" r="5.5"/><circle cx="130" cy="283" r="5.5"/><circle cx="170" cy="283" r="5.5"/></g>
+<g fill="none" stroke="#d8ff9a" stroke-width="1" opacity=".75"><path d="M119 82 H83 M100 128 H70 M96 169 H69"/><path d="M169 174 H207 M173 229 H207 M175 283 H207"/></g>
+<g fill="#d8ff9a" font-family="DM Sans, Arial, sans-serif" font-size="8" font-weight="700" letter-spacing=".35"><text x="79" y="79" text-anchor="end">SHOULDER</text><text x="66" y="125" text-anchor="end">ELBOW</text><text x="65" y="166" text-anchor="end">WRIST</text><text x="211" y="177">HIP</text><text x="211" y="232">KNEE</text><text x="211" y="286">ANKLE</text></g>
+</svg></div></div>
+<div class="art-small top"><div class="mini-content"><div class="mini-title">WORKOUT SESSION</div><div class="mini-big">12 <small style="font-size:10px;color:#aab7a2">/ 15 REPS</small></div><div class="mini-line"></div><div class="mini-line short"></div></div></div>
+<div class="art-small bottom"><div class="mini-content"><div class="mini-title">WEEKLY ACTIVITY</div><div class="mini-bars"><i style="height:35%"></i><i style="height:58%"></i><i style="height:43%"></i><i style="height:82%"></i><i style="height:64%"></i><i style="height:95%"></i></div></div></div>
+<div class="art-caption">ILLUSTRATIVE APP PREVIEW · NOT AN ACTUAL SCREENSHOT</div></div>
+</div></section>
+<svg class="wave" viewBox="0 0 1440 65" preserveAspectRatio="none" aria-hidden="true"><path d="M0,30 C170,0 290,5 440,35 C600,68 740,48 890,24 C1080,-5 1240,42 1440,25 L1440,65 L0,65 Z" fill="#103b36"/></svg>
+<section class="download-band" id="download" aria-label="Download section"></section>
+<section class="section" id="install"><div class="container"><div class="eyebrow">QUICK START</div><h2 class="section-title">How to install</h2>
+<p class="section-lead">Arch Fitness will be installed directly from this website rather than the Google Play Store. Android may ask you to allow installation from your browser or file manager. Only install APK files downloaded from this official website.</p>
+<div class="install-grid">
+<div class="install-step"><div class="number">1</div><h3>Tap Download APK</h3><p>Press the Download Arch Fitness button on this page.</p></div>
+<div class="install-step"><div class="number">2</div><h3>Open the downloaded file</h3><p>Find the APK in your browser notifications or Downloads folder.</p></div>
+<div class="install-step"><div class="number">3</div><h3>Allow installation</h3><p>If Android asks, allow your browser or file manager to install this app.</p></div>
+<div class="install-step"><div class="number">4</div><h3>Install Arch Fitness</h3><p>Review the installation prompt and tap Install to continue.</p></div>
+</div></div></section>
+<section class="section questions" id="questions"><div class="container"><div class="eyebrow">NEED HELP?</div><h2 class="section-title">Questions</h2><div class="faq">
+<details><summary>Is Arch Fitness available on iPhone?</summary><p>The initial distribution plan is for Android. An iOS version is not currently being offered.</p></details>
+<details><summary>Which Android devices can install it?</summary><p>Final Android version and device requirements will be listed here when the APK release is published. Check the release notes before installing.</p></details>
+<details><summary>Does Arch Fitness need an internet connection?</summary><p>Some app functionality may work on-device, while features that use online services may require internet access. The exact requirements will be documented with the release.</p></details>
+<details><summary>How do I get updates?</summary><p>Visit this official website for the latest APK. Before replacing an existing installation, check the release version and update notes.</p></details>
+<details><summary>Why does Android show an installation warning?</summary><p>Android may show a warning when an app is installed outside Google Play. Only proceed if you downloaded the APK from the official Arch Fitness website and trust the release source.</p></details>
+</div></div></section></main>
+<footer class="footer"><div class="container footer-inner"><span>© <span id="year"></span> ARCH FITNESS · AI-POWERED GYM TRAINING</span><a href="mailto:archfitness.support@gmail.com">Contact support</a></div></footer>
+<script>
+/* APK RELEASE SETTINGS: place a tested build at downloads/arch-fitness.apk and enable when ready. */
+const APK_RELEASE={available:false,file:"downloads/arch-fitness.apk",version:"1.0.0",releaseDate:"To be announced",minimumAndroid:"To be announced"};
+document.getElementById("year").textContent=new Date().getFullYear();
+const menuBtn=document.getElementById("menuBtn"),navLinks=document.getElementById("navLinks");
+menuBtn.addEventListener("click",()=>{const open=navLinks.classList.toggle("open");menuBtn.setAttribute("aria-expanded",String(open));menuBtn.textContent=open?"×":"☰";});
+navLinks.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{navLinks.classList.remove("open");menuBtn.setAttribute("aria-expanded","false");menuBtn.textContent="☰";}));
+</script>
+</body>
+</html>
